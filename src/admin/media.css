@@ -1,0 +1,15 @@
+/* Media library styles – loaded by pages/Media.jsx */
+.md-drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:34px 16px;margin-bottom:14px;border:2px dashed var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.md-drop:hover,.md-drop.drag{border-color:var(--pri);background:rgba(122,84,167,.1)}
+.md-drop small{color:var(--mut)}
+.md-icon{font-size:26px;color:var(--pri)}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.md-tile{margin:0;padding:0;overflow:hidden}
+.md-tile img,.md-tile video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.md-tile figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 12px 4px;font-size:13px}
+.md-tile figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-tile figcaption small{color:var(--mut);flex:none}
+.md-actions{display:flex;gap:6px;padding:6px 12px 12px}
+.md-actions button{flex:1;padding:7px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.md-actions button:hover{border-color:var(--pri)}
+.md-actions button.danger:hover{border-color:var(--bad);color:var(--bad)}

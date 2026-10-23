@@ -30,23 +30,67 @@
 // app.listen(PORT, () => {
 //     console.log(`Server running at http://localhost:${PORT}`);
 // });
-
+const path = require('path');
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const rateLimit = require("express-rate-limit");
 
 const connectDB = require("./config/db");
 const serviceRoutes = require("./routes/serviceRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
 dotenv.config();
 
 const app = express();
 
+// needed when the API is deployed behind a proxy (Render, Railway, Nginx...)
+// so the rate limiter sees each visitor's real IP. Harmless on localhost.
+app.set("trust proxy", 1);
+
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
+app.use('/api/pages', require('./routes/pages'));
+app.use('/api/admin', require('./routes/adminLogin1'));
+// app.use('/api/auth', require('./routes/admin/auth'));
+app.use("/api/admin/enquiries", require("./routes/adminEnquiries"));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/api/media', require('./routes/media'));
+// sitemap for Google
+app.get('/sitemap.xml', async (req, res) => {
+  const Page = require('./models/Page');
+  const base = process.env.SITE_URL || 'http://localhost:5173';
+  const pages = await Page.find({ indexable: true }).select('slug');
+  const urls = pages.map(p => `  <url><loc>${base}${p.slug}</loc></url>`).join('\n');
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
+  );
+});
 
 // MongoDB
 connectDB();
+
+// Rate limit for the contact form: 5 submissions per IP every 15 minutes
+// const enquiryLimiter = rateLimit({
+//     windowMs: 15 * 60 * 1000,
+//     max: 5,
+//     standardHeaders: true,
+//     legacyHeaders: false,
+//     message: {
+//         ok: false,
+//         message: "Too many requests. Please try again in a few minutes."
+//     }
+// });
+const enquiryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    ok: false,
+    message: 'Too many requests. Please try again later.',
+  },
+});
 
 // Test route
 app.get("/", (req, res) => {
@@ -58,8 +102,12 @@ app.get("/", (req, res) => {
 // Services API
 app.use("/api/services", serviceRoutes);
 
+// Enquiries API (contact form)
+app.use("/api/enquiries", enquiryLimiter, enquiryRoutes);
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
+

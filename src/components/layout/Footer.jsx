@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { verticals } from '../../data/services';
-
+import OfficeMap from './OfficeMap';
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -103,6 +103,7 @@ export default function Footer() {
           
 
           </div>
+          <OfficeMap />
 
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-white-50">
           <span>© {year} Planning Labs. All rights reserved.</span>
@@ -112,6 +113,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      
     </footer>
   );
 }

@@ -2,13 +2,32 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { blogs } from '../data/blogs';
 
-/* ---- same helpers as the Insights page / landing blog section ---- */
-const imgOf = (b) => b.image || b.img || b.thumbnail || b.cover || '';
-const titleOf = (b) => b.title || b.name || 'Untitled';
-const textOf = (b) => b.excerpt || b.summary || b.description || '';
-const catOf = (b) => b.category || b.tag || '';
-const linkOf = (b) => `/insights/${b.slug || b.id}`;
-const metaOf = (b) => [fmtDate(b.date), b.readTime || b.read_time].filter(Boolean).join('  ·  ');
+/* ---------- safe helpers: whatever shape the data has, these return plain strings ---------- */
+const str = (v) => {
+  if (v == null) return '';
+  if (Array.isArray(v)) return v.map(str).filter(Boolean).join(' ');
+  if (typeof v === 'object') return '';
+  return String(v);
+};
+
+const list = Array.isArray(blogs) ? blogs : [];
+
+const imgOf = (b) => str(b.image || b.img || b.thumbnail || b.cover);
+const titleOf = (b) => str(b.title || b.name) || 'Untitled';
+const textOf = (b) => str(b.excerpt || b.summary || b.description);
+const catOf = (b) => str(b.category || b.tag);
+const linkOf = (b) => `/insights/${str(b.slug || b.id)}`;
+
+// 2026-07-09  ->  9 July 2026
+const fmtDate = (d) => {
+  if (!d) return '';
+  const t = new Date(d);
+  return Number.isNaN(t.getTime())
+    ? str(d)
+    : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const metaOf = (b) =>
+  [fmtDate(b.date || b.published), str(b.readTime || b.read_time)].filter(Boolean).join('  ·  ');
 
 /* cover can be a CSS gradient (like in blogs.js) or an image path/URL */
 const bgOf = (b) => {
@@ -16,34 +35,36 @@ const bgOf = (b) => {
   if (!v) return undefined;
   return /gradient\(|^url\(/.test(v) ? v : `url(${v})`;
 };
-// 2026-07-09  ->  9 July 2026
-const fmtDate = (d) => {
-  if (!d) return '';
-  const t = new Date(d);
-  return Number.isNaN(t.getTime()) ? String(d) : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-};
 
-/* article body: works with a string (paragraphs split by a blank line),
-   an array of strings, or an array of { heading, text } objects.
-   Change `bodyOf` if your article text lives in another field.            */
+/* article body: string (paragraphs split by a blank line), array of strings,
+   or array of { heading, text } objects. Change `bodyOf` if your text is in another field. */
 const bodyOf = (b) => b.content || b.body || b.text || b.article || '';
+
 const toBlocks = (raw, fallback) => {
-  const src = Array.isArray(raw) ? raw : String(raw || '').split(/\n{2,}/);
+  const src = Array.isArray(raw)
+    ? raw
+    : raw && typeof raw === 'object'
+    ? [raw]
+    : String(raw || '').split(/\n{2,}/);
+
   const blocks = src
     .map((item) => {
       if (typeof item === 'string') return item.trim() ? { p: item.trim() } : null;
       if (item && typeof item === 'object') {
-        return { h: item.heading || item.title, p: item.text || item.body || item.paragraph };
+        const h = str(item.heading || item.title || item.h);
+        const p = str(item.text || item.body || item.paragraph || item.content || item.p);
+        return h || p ? { h, p } : null;
       }
       return null;
     })
     .filter(Boolean);
+
   return blocks.length ? blocks : fallback ? [{ p: fallback }] : [];
 };
 
 export default function InsightDetail() {
   const { slug } = useParams();
-  const blog = blogs.find((b) => String(b.slug || b.id) === String(slug));
+  const blog = list.find((b) => str(b.slug || b.id) === String(slug));
 
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -70,15 +91,20 @@ export default function InsightDetail() {
   }, [slug]);
 
   // back to the top when another article is opened
-  useEffect(() => window.scrollTo({ top: 0 }), [slug]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [slug]);
+
+  // clear the "copied" timer when leaving the page
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   if (!blog) return <Navigate to="/insights" replace />;
 
-  const digital = String(catOf(blog)).toLowerCase().includes('digital');
+  const digital = catOf(blog).toLowerCase().includes('digital');
   const blocks = toBlocks(bodyOf(blog), textOf(blog));
 
   // related: same category first, then anything else
-  const others = blogs.filter((b) => b.id !== blog.id);
+  const others = list.filter((b) => b.id !== blog.id);
   const sameCat = others.filter((b) => catOf(b) === catOf(blog));
   const related = [...sameCat, ...others.filter((b) => !sameCat.includes(b))].slice(0, 3);
 
@@ -94,8 +120,6 @@ export default function InsightDetail() {
     }
   };
 
-  const img = imgOf(blog);
-
   return (
     <div className={`ind-page${digital ? ' is-digital' : ''}`}>
       {/* reading progress */}
@@ -107,13 +131,13 @@ export default function InsightDetail() {
       <header className="ind-hero">
         <div
           className="ind-hero-bg"
-          style={img ? { backgroundImage: bgOf(blog) } : undefined}
+          style={bgOf(blog) ? { backgroundImage: bgOf(blog) } : undefined}
           aria-hidden="true"
         />
         <div className="container-pl ind-hero-inner">
-          <Link to="/insights" className="ind-back">
+          {/* <Link to="/insights" className="ind-back">
             <i className="bi bi-arrow-left"></i> All insights
-          </Link>
+          </Link> */}
           {catOf(blog) && <span className="ind-tag">{catOf(blog)}</span>}
           <h1 className="ind-title">{titleOf(blog)}</h1>
           {metaOf(blog) && <p className="ind-meta">{metaOf(blog)}</p>}
@@ -137,7 +161,12 @@ export default function InsightDetail() {
             {/* share */}
             <aside className="ind-share">
               <span className="ind-share-label">Share</span>
-              <button type="button" className={`ind-round${copied ? ' is-done' : ''}`} onClick={copyLink} aria-label="Copy link">
+              <button
+                type="button"
+                className={`ind-round${copied ? ' is-done' : ''}`}
+                onClick={copyLink}
+                aria-label="Copy link"
+              >
                 <i className={`bi ${copied ? 'bi-check-lg' : 'bi-link-45deg'}`}></i>
               </button>
               <a

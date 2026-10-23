@@ -3,6 +3,16 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { verticals } from '../../data/services';
 import SearchOverlay from './SearchOverlay';
 
+// countries we work in (shown in the header capsule)
+const offices = [
+  { code: 'in', short: 'IN', country: 'India', city: 'Mumbai' },
+  { code: 'ae', short: 'AE', country: 'UAE', city: 'Dubai' },
+  { code: 'ca', short: 'CA', country: 'Canada', city: 'Calgary' },
+  { code: 'sa', short: 'SA', country: 'Saudi Arabia', city: 'Jeddah' },
+];
+
+const flag = (code, w = 40) => `https://flagcdn.com/w${w}/${code}.png`;
+
 function MobileLink({ to, label }) {
   return (
     <NavLink to={to} className="pl-m-link">
@@ -72,8 +82,23 @@ export default function Header() {
             <img src="/images/planninglabs logo.png" alt="PlanningLabs" />
           </Link>
 
-          {/* search, button, hamburger */}
+          {/* offices, search, button, hamburger */}
           <div className="pl-right">
+            {/* offices capsule */}
+            <div className="pl-offices-pill" aria-label="Countries we work in">
+              {offices.map((o) => (
+                <span key={o.code} className="pl-office" title={`${o.city}, ${o.country}`}>
+                  <img
+                    src={flag(o.code)}
+                    srcSet={`${flag(o.code, 40)} 1x, ${flag(o.code, 80)} 2x`}
+                    alt={o.country}
+                    className="pl-office-flag"
+                  />
+                  <em>{o.short}</em>
+                </span>
+              ))}
+            </div>
+
             <button
               type="button"
               className="pl-icon-btn"
@@ -110,6 +135,7 @@ export default function Header() {
               <MobileGroup title="Experiential Marketing" base="/services" items={verticals.experiential.services} />
               <MobileGroup title="Digital Marketing" base="/services" items={verticals.digital.services} />
               <MobileLink to="/our-work" label="Our Work" />
+              <MobileLink to="/milestones" label="Milestones" />
               <MobileLink to="/case-studies" label="Case Studies" />
               <MobileLink to="/insights" label="Insights" />
               <MobileLink to="/careers" label="Careers" />

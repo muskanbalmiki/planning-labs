@@ -18,6 +18,12 @@ const textOf = (j) => j.summary || j.description || j.about || '';
 
 const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+// Default Indeed link. Swap this once you have your company page URL.
+const INDEED_URL = 'https://profile.indeed.com/?hl=en_IN&co=IN&from=gnav-title-webapp';
+
+// Optional: give a job its own link with an `indeedUrl` field in data/jobs.js
+const applyUrlOf = (j) => j.indeedUrl || INDEED_URL;
+
 export default function Careers() {
   const [dept, setDept] = useState('All');
   const [openId, setOpenId] = useState(null);
@@ -148,15 +154,17 @@ export default function Careers() {
                     <div className="car-panel" id={`car-panel-${j.id}`} role="region">
                       <div className="car-panel-inner">
                         {textOf(j) && <p className="car-job-text">{textOf(j)}</p>}
-                        <Link
-  to={`/careers/${encodeURIComponent(String(j.id))}`}
-  className="car-btn car-btn-sm"
->
-  <span className="car-btn-icon">
-    <i className="bi bi-arrow-up-right" aria-hidden="true"></i>
-  </span>
-  View &amp; apply
-</Link>
+                       <a
+                        href={applyUrlOf(j)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="car-btn car-btn-sm"
+                      >
+                        <span className="car-btn-icon">
+                          <i className="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                        Apply on Indeed
+                      </a>
 
                       </div>
                     </div>

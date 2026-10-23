@@ -7,6 +7,7 @@ import Industries from '../components/home/Industries';
 import LatestInsights from '../components/home/LatestInsights';
 // import CareersPreview from '../components/home/CareersPreview';
 import ContactCTA from '../components/home/ContactCTA';
+import MilestonesPreview from '../components/home/MilestonesPreview';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <ClientLogos />
       <Testimonials />
       <FeaturedWork />
+      <MilestonesPreview/>
       <Industries />
       <LatestInsights />
       {/* <CareersPreview /> */}
