@@ -40,7 +40,7 @@ export const milestones = [
 export const leadership = {
   name: 'Dr. Swapniil Tambe',
   role: 'Founder & CEO, Planning Labs · Chairman, Swapniil Tambe Group',
-  text: 'Conferred an Honorary Doctorate in recognition of over a decade of entrepreneurial impact in marketing and leadership.',
+  text: 'Dr. Swapniil Tambe, Founder & CEO of Planning Labs, has been conferred an Honorary Doctorate in recognition of his entrepreneurial contributions to marketing and leadership.',
   videoId: 'JD3c1f8--hk',
   start: 1,
 };

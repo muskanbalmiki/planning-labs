@@ -9,24 +9,23 @@ import RelatedWorkEnquiry from '../components/RelatedworkEnquiry';
    ===================================================== */
 const HERO_IMG   = '/images/digital/hero.jpg';
 const HERO_VIDEO = '';                         // e.g. '/videos/digital-hero.mp4'
-
+const ORBIT_IMG = '/images/digitalorbit';
 const BAND_IMG   = '/images/digital/band.jpg';
 const BAND_VIDEO = '';                         // e.g. '/videos/digital-band.mp4'
 
 const panels = [
-  { tab: 'Social Media',  slug: 'social-media-management', img: '/images/digital/social.jpg',      video: '' },
-  { tab: 'Performance',   slug: 'performance-marketing',   img: '/images/digital/performance.jpg', video: '' },
-  { tab: 'SEO',           slug: 'seo',                     img: '/images/digital/seo.jpg',         video: '' },
-  { tab: 'Influencer',    slug: 'influencer-marketing',    img: '/images/digital/influencer.jpg',  video: '' },
+  { tab: 'Social Media',  slug: 'social-media-management', img: '/images/social-media.png',  video: '' },
+  { tab: 'Performance',   slug: 'performance-marketing',   img: '/images/performance.png', video: '' },
+  { tab: 'SEO',           slug: 'seo',                     img: '/images/SEO.png',         video: '' },
+  { tab: 'Influencer',    slug: 'influencer-marketing',    img: '/images/influencer.png',  video: '' },
 ];
-
 const gallery = [
-  { img: '/images/digital/work-1.jpg', label: 'Brand Launch' },
-  { img: '/images/digital/work-2.jpg', label: 'Social Campaign' },
-  { img: '/images/digital/work-3.jpg', label: 'Website Build' },
-  { img: '/images/digital/work-4.jpg', label: 'Product Film' },
-  { img: '/images/digital/work-5.jpg', label: 'Performance Push' },
-  { img: '/images/digital/work-6.jpg', label: 'Creator Collab' },
+  { img: '/images/work/work11.jpg', label: 'Brand Launch' },
+  { img: '/images/work/work8.jpg', label: 'Social Campaign' },
+  { img: '/images/work/work1.jpeg', label: 'Website Build' },
+  { img: '/images/work/work7.jpg', label: 'Product Film' },
+  { img: '/images/work/work9.jpeg', label: 'Performance Push' },
+  { img: '/images/work/work5.jpg', label: 'Creator Collab' },
 ];
 /* service card images: /images/digital/services/<slug>.jpg  (e.g. seo.jpg) */
 

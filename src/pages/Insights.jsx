@@ -12,7 +12,6 @@ const excerptOf = (b) => b.excerpt || b.summary || b.description || '';
 const dateOf = (b) => b.date || b.published || '';
 const readOf = (b) => b.readTime || b.read || '';
 const linkOf = (b) => `/insights/${b.slug || b.id}`; // use your real article route
-
 const isDigital = (b) => String(catOf(b)).toLowerCase().includes('digital');
 
 export default function Insights() {

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { testimonials } from '../../data/testimonials';
-import SectionHeading from '../common/SectionHeading';
+import { testimonials as defaults } from '../../data/testimonials';
 
 const initials = (name = '') =>
   name
@@ -10,7 +9,23 @@ const initials = (name = '') =>
     .join('')
     .toUpperCase();
 
-export default function Testimonials() {
+const lines = (s = '') => String(s).split('\n').map((x) => x.trim()).filter(Boolean);
+
+// "Name | Role | Quote"  (extra | stay inside the quote)
+const parse = (line, i) => {
+  const [name = '', role = '', ...q] = line.split('|');
+  return { id: `t-${i}`, name: name.trim(), role: role.trim(), quote: q.join('|').trim() };
+};
+
+// `data` comes from the admin (Home page, "Testimonials" section). Empty = the original ones.
+export default function Testimonials({ data }) {
+  const d = data || {};
+  const eyebrow = d.eyebrow || 'Client Voices';
+  const heading = d.heading || 'What our clients say';
+
+  const typed = lines(d.items).map(parse).filter((t) => t.quote);
+  const list = typed.length ? typed : defaults;
+
   const gridRef = useRef(null);
 
   // fade cards in as they scroll into view
@@ -29,7 +44,7 @@ export default function Testimonials() {
     );
     cards.forEach((c) => io.observe(c));
     return () => io.disconnect();
-  }, []);
+  }, [list.length]);
 
   const handleMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -40,18 +55,14 @@ export default function Testimonials() {
   return (
     <section className="section section-dark">
       <div className="container-pl">
-         <div className="sh-block">
-  <span className="sh-kicker">Client Voices</span>
-
-  <h2 className="sh-title">
-     What our clients say
-  </h2>
-</div>
-       
+        <div className="sh-block">
+          <span className="sh-kicker">{eyebrow}</span>
+          <h2 className="sh-title">{heading}</h2>
+        </div>
 
         <div className="row g-4 tc-grid" ref={gridRef}>
-          {testimonials.map((t, i) => (
-            <div key={t.id} className="col-md-6">
+          {list.map((t, i) => (
+            <div key={t.id ?? i} className="col-md-6">
               <article
                 className="tc-card"
                 style={{ '--delay': `${i * 0.12}s` }}
@@ -59,7 +70,6 @@ export default function Testimonials() {
               >
                 <span className="tc-spot" />
                 <span className="tc-line" />
-                {/* <span className="tc-num">{String(i + 1).padStart(2, '0')}</span> */}
 
                 <i className="bi bi-quote tc-quote"></i>
                 <p className="tc-text">{t.quote}</p>

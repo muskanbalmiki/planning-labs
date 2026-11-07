@@ -4,7 +4,9 @@ import { stats } from '../../data/stats';
 import CountUp from './CountUp';
 import '../../styles/hero pl.css';
 
-/* ---- easy settings: both services side by side on the front screen ---- */
+/* ---- easy settings: both services side by side on the front screen ----
+   Text, links, pictures and videos are edited in the admin (Home page, "the two big panels").
+   The values below are the fallback, and the colours stay here. */
 const panels = [
   {
     key: 'experiential',
@@ -51,9 +53,24 @@ const particles = Array.from({ length: 16 }, (_, i) => ({
   tone: i % 3,
 }));
 
-export default function Hero() {
+export default function Hero({ data }) {
   // which side is opened: null = both equal, 0 = Experiential, 1 = Digital
   const [open, setOpen] = useState(null);
+
+  // text, links, picture and video edited in the admin; anything empty keeps the value above
+  const d = data || {};
+  const shown = panels.map((p, i) => {
+    const k = i === 0 ? 'exp' : 'dig';
+    return {
+      ...p,
+      line1: d[`${k}Line1`] || p.line1,
+      line2: d[`${k}Line2`] || p.line2,
+      cta: d[`${k}Cta`] || p.cta,
+      to: d[`${k}Link`] || p.to,
+      image: d[`${k}Image`] || p.image,
+      video: d[`${k}Video`] || p.video,
+    };
+  });
 
   // mouse position drives the parallax (CSS variables --px / --py)
   const handleMove = (e) => {
@@ -71,7 +88,7 @@ export default function Hero() {
     <section className="hero-pl">
       {/* both services on the first screen; hover a side and it slides open */}
       <div className="hero-split" onMouseLeave={() => setOpen(null)}>
-        {panels.map((p, i) => (
+        {shown.map((p, i) => (
           <Fragment key={p.key}>
             {/* partition in the middle (click the round handle to show both again) */}
             {i === 1 && (
@@ -128,11 +145,11 @@ export default function Hero() {
                 <span className="hero-sweep" />
 
                 <span className="hero-particles">
-                  {particles.map((d, k) => (
+                  {particles.map((dot, k) => (
                     <b
                       key={k}
-                      className={`hero-dot t${d.tone}`}
-                      style={{ '--x': d.x, '--s': d.size, '--d': d.dur, '--dl': d.delay }}
+                      className={`hero-dot t${dot.tone}`}
+                      style={{ '--x': dot.x, '--s': dot.size, '--d': dot.dur, '--dl': dot.delay }}
                     />
                   ))}
                 </span>

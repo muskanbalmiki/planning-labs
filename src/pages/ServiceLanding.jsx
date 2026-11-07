@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { API_URL as BASE } from "../api/servicesApi";
+const API_URL = `${BASE}/services`;
 
-const API_URL = "http://localhost:5000/api/services";
+// const API_URL = "http://localhost:5000/api/services";
 
 const ServiceLanding = () => {
     // =====================================================

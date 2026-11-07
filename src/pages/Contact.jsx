@@ -6,8 +6,8 @@ const details = [
     key: 'office',
     icon: 'bi-geo-alt',
     label: 'Office',
-    lines: ['Planning Labs', 'Andheri East, Mumbai, Maharashtra 400069, India'],
-    href: 'https://www.google.com/maps?q=Andheri%20East%2C%20Mumbai',
+    lines: ['80.1/B, Ground & First Floor, Kamgar Nagar, Near BKC, Kurla East, MH INDIA 400024'],
+    href: 'https://maps.app.goo.gl/TdKrBNMvNqN3pm5Y6',
     action: 'Open in Maps',
     external: true,
   },
@@ -15,7 +15,7 @@ const details = [
     key: 'phone',
     icon: 'bi-telephone',
     label: 'Phone',
-    lines: ['+91 22 0000 0000'],
+    lines: ['+917303374789'],
     href: 'tel:+912200000000',
     copy: '+91 22 0000 0000',
   },
@@ -32,7 +32,7 @@ const details = [
     icon: 'bi-whatsapp',
     label: 'WhatsApp',
     lines: ['Chat with us'],
-    href: 'https://wa.me/912200000000',
+    href: 'https://wa.me/+97303374789',
     action: 'Start chat',
     external: true,
   },
@@ -137,7 +137,7 @@ export default function Contact() {
               <div className="cp-map">
                 <iframe
                   title="Planning Labs Office Map"
-                  src="https://www.google.com/maps?q=Andheri%20East%2C%20Mumbai&output=embed"
+                  src="https://www.google.com/maps?q=19.0619559,72.8860515&z=17&output=embed"
                   width="100%"
                   height="240"
                   style={{ border: 0, display: 'block' }}

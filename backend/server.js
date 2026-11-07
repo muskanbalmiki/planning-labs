@@ -47,9 +47,25 @@ const app = express();
 // needed when the API is deployed behind a proxy (Render, Railway, Nginx...)
 // so the rate limiter sees each visitor's real IP. Harmless on localhost.
 app.set("trust proxy", 1);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/api/upload', require('./routes/upload'));
+// app.use(cors());
+// only your own website may call this API
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((s) => s.trim());
 
-app.use(cors());
-app.use(express.json({ limit: "100kb" }));
+app.use(cors({
+  origin: (origin, cb) => {
+    // no origin = tools like Postman or server-to-server, allow
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    // cb(new Error("Not allowed by CORS"));
+    const e = new Error("Not allowed by CORS");
+    e.status = 403;
+    cb(e);
+  },
+}));
+app.use(express.json({ limit: "1mb" }));
 app.use('/api/pages', require('./routes/pages'));
 app.use('/api/admin', require('./routes/adminLogin1'));
 // app.use('/api/auth', require('./routes/admin/auth'));
@@ -57,14 +73,29 @@ app.use("/api/admin/enquiries", require("./routes/adminEnquiries"));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/media', require('./routes/media'));
 // sitemap for Google
+// app.get('/sitemap.xml', async (req, res) => {
+//   const Page = require('./models/Page');
+//   const base = process.env.SITE_URL || 'http://localhost:5173';
+//   const pages = await Page.find({ indexable: true }).select('slug');
+//   const urls = pages.map(p => `  <url><loc>${base}${p.slug}</loc></url>`).join('\n');
+//   res.type('application/xml').send(
+//     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
+//   );
+// });
+
 app.get('/sitemap.xml', async (req, res) => {
-  const Page = require('./models/Page');
-  const base = process.env.SITE_URL || 'http://localhost:5173';
-  const pages = await Page.find({ indexable: true }).select('slug');
-  const urls = pages.map(p => `  <url><loc>${base}${p.slug}</loc></url>`).join('\n');
-  res.type('application/xml').send(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
-  );
+  try {
+    const Page = require('./models/Page');
+    const base = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+    const pages = await Page.find({ indexable: true }).select('slug');
+    const urls = pages.map(p => `  <url><loc>${base}${p.slug}</loc></url>`).join('\n');
+    res.type('application/xml').send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
+    );
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Sitemap error');
+  }
 });
 
 // MongoDB
@@ -102,9 +133,14 @@ app.get("/", (req, res) => {
 // Services API
 app.use("/api/services", serviceRoutes);
 
+
 // Enquiries API (contact form)
 app.use("/api/enquiries", enquiryLimiter, enquiryRoutes);
-
+// catches any error that slips through, so the server never crashes
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ error: "Server error" });
+});
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

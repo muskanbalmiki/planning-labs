@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
 const defaultMessages = [
-  '👋 Come back ! Visit our website',
-  '🎯 Planning an event?',
-  '🚀 Grow your brand with us',
+  ' Come back 👋 ! Visit our website',
+  ' Planning an event? 🎯',
+  ' Grow your brand with us 🚀',
 ];
 
 // Changes the tab title while the visitor is on another tab,

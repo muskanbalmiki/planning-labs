@@ -47,7 +47,8 @@ router.patch("/:id", async (req, res) => {
     if (!doc) return res.status(404).json({ error: "Not found" });
     res.json(doc);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    // res.status(500).json({ error: err.message });
+    res.status(500).json({ error: "Server error" });  
   }
 });
 

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
 const Page = require('./models/Page');
 
@@ -27,7 +28,8 @@ const pages = [
 ];
 
 (async () => {
-  await mongoose.connect('mongodb://localhost:27017/planninglabs');
+  // await mongoose.connect('mongodb://localhost:27017/planninglabs');
+  await mongoose.connect(process.env.MONGO_URI);
   for (const [name, slug, group] of pages) {
     await Page.updateOne({ slug }, { $setOnInsert: { name, slug, group, h1: name } }, { upsert: true });
   }

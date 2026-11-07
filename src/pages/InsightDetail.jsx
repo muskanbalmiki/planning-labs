@@ -50,10 +50,16 @@ const toBlocks = (raw, fallback) => {
   const blocks = src
     .map((item) => {
       if (typeof item === 'string') return item.trim() ? { p: item.trim() } : null;
-      if (item && typeof item === 'object') {
+      // if (item && typeof item === 'object') {
+      //   const h = str(item.heading || item.title || item.h);
+      //   const p = str(item.text || item.body || item.paragraph || item.content || item.p);
+      //   return h || p ? { h, p } : null;
+      // }
+        if (item && typeof item === 'object') {
         const h = str(item.heading || item.title || item.h);
         const p = str(item.text || item.body || item.paragraph || item.content || item.p);
-        return h || p ? { h, p } : null;
+        const l = Array.isArray(item.list) ? item.list.map(str).filter(Boolean) : [];
+        return h || p || l.length ? { h, p, l } : null;
       }
       return null;
     })
@@ -150,11 +156,22 @@ export default function InsightDetail() {
           <div className="ind-layout">
             <article className="ind-article" ref={articleRef}>
               {textOf(blog) && blocks.length > 1 && <p className="ind-intro">{textOf(blog)}</p>}
-              {blocks.map((b, i) => (
+              {/* {blocks.map((b, i) => (
                 <div key={i}>
                   {b.h && <h2 className="ind-h">{b.h}</h2>}
                   {b.p && <p className="ind-p">{b.p}</p>}
                 </div>
+              ))} */}
+              {blocks.map((b, i) => (
+              <div key={i}>
+                {b.h && <h2 className="ind-h">{b.h}</h2>}
+                {b.p && <p className="ind-p">{b.p}</p>}
+                {b.l && b.l.length > 0 && (
+                  <ul className="ind-list">
+                    {b.l.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+              </div>
               ))}
             </article>
 
@@ -194,7 +211,7 @@ export default function InsightDetail() {
       </section>
 
       {/* ================= more articles ================= */}
-      {related.length > 0 && (
+      {/* {related.length > 0 && (
         <section className="ind-section ind-alt">
           <div className="container-pl">
             <div className="ind-head-row">
@@ -230,7 +247,7 @@ export default function InsightDetail() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {/* ================= closing call to action ================= */}
       <section className="ind-section ind-last">

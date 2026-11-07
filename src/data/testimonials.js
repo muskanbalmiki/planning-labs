@@ -1,6 +1,6 @@
 export const testimonials = [
-  { id: 't1', quote: 'Planning Labs turned a launch date we were dreading into the best-attended event we have ever run. The floor never stopped moving.', name: 'Rohan Mehta', role: 'VP Marketing, Skyline Realty' },
-  { id: 't2', quote: 'They rebuilt our paid media from scratch and actually explained why each change mattered. Cost-per-lead is down 41% and still falling.', name: 'Ayesha Kapoor', role: 'Head of Growth, Coastal Homes' },
-  { id: 't3', quote: 'The stall they built for us was the most visited booth on the floor two years running. Fabrication quality is genuinely broadcast-grade.', name: 'Vikram Suri', role: 'Brand Director, AutoDrive Group' },
-  { id: 't4', quote: 'Our organic traffic tripled in nine months without a single paid promotion behind the content. That is a rare thing to say honestly.', name: 'Nisha Rao', role: 'Marketing Lead, Fettle Wellness' },
+  { id: 't1', quote: 'The Planning Labs team was extremely committed and responsive throughout both GCC events. Their ownership, flexibility and dedication made the entire experience smooth and successful.', name: 'Swati', role: 'GCC' },
+  { id: 't3', quote: 'Sapna, thank you for all your effort and hard work. Swapnil Sir, your guidance and command over the event were impeccable. We truly appreciate the teams support in making the event successful.', name: 'Utkarsh', role:'Mercer'},
+  { id: 't4', quote: 'The event was well organised, and everyone appreciated the photo booth, cut-outs and overall arrangements. Thank you for making it a memorable occasion.', name: 'Marsh Team',role :'Marsh' },
+  { id: 't2', quote: 'From permissions and dignitary management to handling last-minute changes, the Planning Labs team demonstrated exceptional professionalism and agility, ensuring the entire event was executed seamlessly.', name:'Geetanjali' ,role :'GCC'},
 ];

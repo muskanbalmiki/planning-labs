@@ -9,7 +9,14 @@ const catOf = (p) => p.category || p.vertical || p.type || '';
 const clientOf = (p) => p.client || p.brand || '';
 const linkOf = (p) => (p.slug ? `/our-work/${p.slug}` : '/our-work');
 
-export default function FeaturedWork() {
+// `data` comes from the admin (Home page, "Featured work" block). Empty = the original text.
+export default function FeaturedWork({ data }) {
+  const d = data || {};
+  const eyebrow = d.eyebrow || 'Selected work';
+  const heading = d.heading || 'Recent projects across both disciplines';
+  const buttonLabel = d.buttonLabel || 'View full portfolio';
+  const buttonLink = d.buttonLink || '/our-work';
+
   const track = useRef(null);
   const drag = useRef({ down: false, startX: 0, startLeft: 0, moved: false });
   const [dragging, setDragging] = useState(false);
@@ -35,11 +42,11 @@ export default function FeaturedWork() {
     setDragging(true);
   };
   const onMove = (e) => {
-    const d = drag.current;
-    if (!d.down) return;
-    const dx = e.clientX - d.startX;
-    if (Math.abs(dx) > 5) d.moved = true;
-    track.current.scrollLeft = d.startLeft - dx;
+    const dr = drag.current;
+    if (!dr.down) return;
+    const dx = e.clientX - dr.startX;
+    if (Math.abs(dx) > 5) dr.moved = true;
+    track.current.scrollLeft = dr.startLeft - dx;
   };
   const endDrag = () => {
     drag.current.down = false;
@@ -63,8 +70,8 @@ export default function FeaturedWork() {
         {/* header */}
         <div className="fw-head">
           <div>
-            <span className="fw-pill">Selected work</span>
-            <h2 className="fw-title">Recent projects across both disciplines</h2>
+            <span className="fw-pill">{eyebrow}</span>
+            <h2 className="fw-title">{heading}</h2>
           </div>
 
           <div className="fw-tools">
@@ -77,56 +84,56 @@ export default function FeaturedWork() {
             <button type="button" className="fw-arrow" aria-label="Next projects" onClick={() => nudge(1)}>
               <i className="bi bi-arrow-right"></i>
             </button>
-            <Link to="/our-work" className="fw-btn">
-              View full portfolio
+            <Link to={buttonLink} className="fw-btn">
+              {buttonLabel}
               <span className="fw-btn-icon"><i className="bi bi-arrow-right"></i></span>
             </Link>
           </div>
         </div>
 
         {/* draggable row */}
-          <div
-            ref={track}
-            className={`fw-track${dragging ? ' is-dragging' : ''}`}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={endDrag}
-            onPointerLeave={endDrag}
-            onClickCapture={onClickCapture}
-            onScroll={updateProgress}
-          >
-            {projects.map((p) => {
-              const digital = String(catOf(p)).toLowerCase().includes('digital');
-              const img = imgOf(p);
-              return (
-                <Link
-                  key={p.id}
-                  to={linkOf(p)}
-                  draggable={false}
-                  className="fw-card"
-                  style={{
-                    '--accent': digital ? '#b89bdd' : '#ffc756',
-                    '--on': digital ? '#1a1024' : '#2a1a05',
-                    '--tint': digital ? 'rgba(122,84,167,0.62)' : 'rgba(255,155,23,0.5)',
-                  }}
-                >
-                  <span className="fw-photo" style={img ? { backgroundImage: `url(${img})` } : undefined} />
+        <div
+          ref={track}
+          className={`fw-track${dragging ? ' is-dragging' : ''}`}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+          onClickCapture={onClickCapture}
+          onScroll={updateProgress}
+        >
+          {projects.map((p) => {
+            const digital = String(catOf(p)).toLowerCase().includes('digital');
+            const img = imgOf(p);
+            return (
+              <Link
+                key={p.id}
+                to={linkOf(p)}
+                draggable={false}
+                className="fw-card"
+                style={{
+                  '--accent': digital ? '#b89bdd' : '#ffc756',
+                  '--on': digital ? '#1a1024' : '#2a1a05',
+                  '--tint': digital ? 'rgba(122,84,167,0.62)' : 'rgba(255,155,23,0.5)',
+                }}
+              >
+                <span className="fw-photo" style={img ? { backgroundImage: `url(${img})` } : undefined} />
 
-                  <span className="fw-top">
-                    {catOf(p) && <span className="fw-tag">{catOf(p)}</span>}
-                    {p.year && <span className="fw-year">{p.year}</span>}
-                  </span>
+                <span className="fw-top">
+                  {catOf(p) && <span className="fw-tag">{catOf(p)}</span>}
+                  {p.year && <span className="fw-year">{p.year}</span>}
+                </span>
 
-                  <span className="fw-bottom">
-                    <span className="fw-name">{titleOf(p)}</span>
-                    {clientOf(p) && <span className="fw-client">{clientOf(p)}</span>}
-                  </span>
+                <span className="fw-bottom">
+                  <span className="fw-name">{titleOf(p)}</span>
+                  {clientOf(p) && <span className="fw-client">{clientOf(p)}</span>}
+                </span>
 
-                  <span className="fw-go"><i className="bi bi-arrow-up-right"></i></span>
-                </Link>
-              );
-            })}
-          </div>
+                <span className="fw-go"><i className="bi bi-arrow-up-right"></i></span>
+              </Link>
+            );
+          })}
+        </div>
 
         {/* progress */}
         <div className="fw-progress" aria-hidden="true">

@@ -9,7 +9,13 @@ export const checks = (p) => [
   [!!(p.h1 || '').trim(), 'Page heading (H1) added'],
   [words(p.body) >= 100, 'Content has 100+ words'],
   [!!(p.ogImage || '').trim(), 'Share image added'],
-  [!!p.keywords && (p.metaTitle || '').toLowerCase().includes(p.keywords.toLowerCase()), 'Keyword is in the meta title'],
+ [
+  !!(p.keywords || '').trim() &&
+  (p.metaTitle || '').toLowerCase().includes(
+    (p.keywords || '').trim().toLowerCase()
+  ),
+  'Keyword is in the meta title'
+],
 ];
 
 export const score = (p) => Math.round((checks(p).filter((c) => c[0]).length / 7) * 100);

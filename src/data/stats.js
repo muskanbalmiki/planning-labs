@@ -1,8 +1,8 @@
 export const stats = [
-  { icon: 'bi-emoji-smile-fill',    value: '14+',  label: 'Happy Clients' },
-  { icon: 'bi-rocket-takeoff-fill', value: '600+', label: 'Projects Done' },
+  { icon: 'bi-emoji-smile-fill',    value: '350+',  label: 'Happy Brands' },
+  { icon: 'bi-rocket-takeoff-fill', value: '1410+', label: 'Projects Done' },
   { icon: 'bi-people-fill',         value: '120+', label: 'Expert People' },
-  { icon: 'bi-star-fill',           value: '30+',  label: 'Reviews' },
+  { icon: 'bi-star-fill',           value: '7+',  label: 'Reviews' },
 ];
 
 export const clients = [
