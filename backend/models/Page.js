@@ -1,17 +1,43 @@
-
 // const mongoose = require('mongoose');
 
-// // every section type the admin can save (5 old + 9 new)
+// // every section type the admin can save (matches src/admin/sectionTypes.js)
 // const SECTION_TYPES = [
+//   // original sections
 //   'banner', 'text', 'textImage', 'video', 'cta',
+
+//   // About page
 //   'hero', 'intro', 'twoCards', 'steps', 'columns',
 //   'timeline', 'profile', 'team', 'ctaBanner',
+
+//   // service pages
+//   'serviceHero', 'approach', 'relatedWork', 'enquiry', 'serviceMedia',
+
+//   // Experiential Marketing page
+//   'xmPage',
+
+//   // Our Work page
+//   'projectGrid', 'cardGrid',
+
+//   // Case Studies list page + case study detail pages
+//   'caseGrid', 'caseHero', 'caseArticle',
+
+//   // Insights (blog) pages
+//   'insightGrid', 'blogHero', 'blogArticle',
+
+//   // Careers page
+//   'perks', 'jobList',
+
+//   // Home page
+//   'homeHero', 'homeServices', 'homeClients', 'homeTestimonials',
+//   'homeFeatured', 'homeMilestones', 'homeIndustries', 'homeInsights',
+//   'homeContact',
+//   'homeBlock', // old single block, kept so earlier saved rows still load
 // ];
 
 // const sectionSchema = new mongoose.Schema(
 //   {
 //     id: { type: String, required: true },
-//     type: { type: String, required: true, enum: SECTION_TYPES },
+//     type: { type: String, required: true },
 //     hidden: { type: Boolean, default: false },
 //     data: { type: mongoose.Schema.Types.Mixed, default: {} },
 //   },
@@ -52,19 +78,45 @@
 
 const mongoose = require('mongoose');
 
-// every section type the admin can save
+// every section type the admin can save (matches src/admin/sectionTypes.js)
 const SECTION_TYPES = [
   // original sections
   'banner', 'text', 'textImage', 'video', 'cta',
+
   // About page
   'hero', 'intro', 'twoCards', 'steps', 'columns',
   'timeline', 'profile', 'team', 'ctaBanner',
+
   // service pages
   'serviceHero', 'approach', 'relatedWork', 'enquiry', 'serviceMedia',
-  // case study pages
-  'caseHero', 'caseArticle',
-  // Our Work page + reusable cards
+
+  // Experiential Marketing page
+  'xmPage',
+
+  // Our Work page
   'projectGrid', 'cardGrid',
+
+  // Case Studies list page + case study detail pages
+  'caseGrid', 'caseHero', 'caseArticle',
+
+  // Insights (blog) pages
+  'insightGrid', 'blogHero', 'blogArticle',
+
+  // Careers page
+  'perks', 'jobList',
+
+  // Home page
+  'homeHero', 'homeStats', 'homeServices', 'homeClients', 'homeTestimonials',
+  'homeFeatured', 'homeMilestones', 'homeIndustries', 'homeInsights',
+  'homeContact',
+  'homeBlock', // old single block, kept so earlier saved rows still load
+
+    // Contact page
+  'contactDetails', 'contactMap', 'contactForm',
+    // Site header
+  'siteBranding',
+    // Site header and footer
+  'siteBranding', 'siteFooter',
 ];
 
 const sectionSchema = new mongoose.Schema(
